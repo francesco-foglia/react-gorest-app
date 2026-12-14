@@ -7,6 +7,7 @@ import { Spinner } from './components/Spinner'
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const UsersPage = lazy(() => import('./pages/UsersPage'))
 const UserPage = lazy(() => import('./pages/UserPage'))
+const PostsPage = lazy(() => import('./pages/PostsPage'))
 
 function AuthenticatedLayout() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Route element={<AuthenticatedLayout />}>
           <Route path="/users" element={<UsersPage />} />
           <Route path="/users/:id" element={<UserPage />} />
+          <Route path="/posts" element={<PostsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/users" replace />} />
       </Routes>
