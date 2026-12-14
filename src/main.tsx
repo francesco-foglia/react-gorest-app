@@ -3,6 +3,7 @@ import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { SnackbarProvider } from './components/SnackbarProvider'
 import './index.css'
 import { theme } from './theme'
 
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')!).render(
     <StyledEngineProvider enableCssLayer>
       <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
       <ThemeProvider theme={theme}>
-        <App />
+        <SnackbarProvider>
+          <App />
+        </SnackbarProvider>
       </ThemeProvider>
     </StyledEngineProvider>
   </StrictMode>,
