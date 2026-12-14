@@ -1,0 +1,119 @@
+/* MUI styles live in the "mui" layer so Tailwind utilities can override them. */
+@layer theme, base, mui, components, utilities;
+@import 'tailwindcss';
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Equivalent of Angular Material's .mat-typography, which Tailwind's preflight would otherwise reset. */
+  body {
+    margin: 0;
+    font-family: Roboto, 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    background-color: #292a2d;
+    color: white;
+  }
+
+  h1 {
+    font: 400 24px / 32px Roboto, 'Helvetica Neue', sans-serif;
+    margin: 0 0 16px;
+  }
+
+  h2 {
+    font: 500 20px / 32px Roboto, 'Helvetica Neue', sans-serif;
+    margin: 0 0 16px;
+  }
+
+  h3 {
+    font: 400 16px / 28px Roboto, 'Helvetica Neue', sans-serif;
+    margin: 0 0 16px;
+  }
+
+  h4 {
+    font: 400 15px / 24px Roboto, 'Helvetica Neue', sans-serif;
+    margin: 0 0 16px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: none !important;
+  }
+}
+
+/*
+ * Geometry of Angular Material 13 "legacy" form fields, applied to MUI standard fields:
+ * 14px text, 0.84375em reserved for the floating label, 0.4375em vertical padding,
+ * line-height 1.125 and 1.25em kept free below the underline for hints/errors.
+ * This layer wins over MUI's, while Tailwind utilities still win over it.
+ */
+@layer components {
+  .MuiFormControl-root {
+    margin-bottom: 1.25em;
+  }
+
+  .MuiInputBase-root,
+  .MuiFormLabel-root {
+    font-size: 14px;
+  }
+
+  .MuiInput-root {
+    line-height: 1.125;
+  }
+
+  label + .MuiInput-root {
+    margin-top: 0.84375em;
+  }
+
+  .MuiInput-input {
+    height: 1.125em;
+    padding: 0.4375em 0;
+  }
+
+  .MuiInput-root.MuiInputBase-multiline {
+    padding: 0.4375em 0;
+  }
+
+  .MuiInputBase-multiline .MuiInput-input {
+    height: auto;
+    padding: 0;
+  }
+
+  .MuiInput-input.MuiSelect-select {
+    height: auto;
+    min-height: 1.125em;
+  }
+
+  .MuiInputLabel-standard {
+    line-height: 1.125;
+    transform: translate(0, 1.28125em) scale(1);
+  }
+
+  .MuiInputLabel-standard.MuiInputLabel-shrink {
+    transform: translate(0, 0) scale(0.75);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 7px grey;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c2185b;
+    border-radius: 7px;
+  }
+}
