@@ -1,12 +1,17 @@
 import AddIcon from '@mui/icons-material/Add'
 import DeleteIcon from '@mui/icons-material/Delete'
 import Button from '@mui/material/Button'
-import FormControl from '@mui/material/FormControl'
-import InputLabel from '@mui/material/InputLabel'
+import Container from '@mui/material/Container'
+import IconButton from '@mui/material/IconButton'
+import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
+import ListItemButton from '@mui/material/ListItemButton'
+import ListItemText from '@mui/material/ListItemText'
 import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
+import Paper from '@mui/material/Paper'
 import TextField from '@mui/material/TextField'
-import { useId, useState, type FormEvent } from 'react'
+import Typography from '@mui/material/Typography'
+import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { ApiError, api } from '../api/client'
 import type { ApiValidationError, NewUser, User } from '../api/types'
@@ -33,8 +38,6 @@ function errorMessageForAddUser(error: unknown): string {
 
 export default function UsersPage() {
   const { show } = useSnackbar()
-  const genderLabelId = useId()
-  const statusLabelId = useId()
 
   const [searchName, setSearchName] = useState('')
   const [searchEmail, setSearchEmail] = useState('')
@@ -97,128 +100,113 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="2xl:container mx-auto">
-      <div className="w-full min-h-[calc(100vh-60px)] mt-[60px] pt-12 pb-6 px-[5%] relative">
-        <h1>Users</h1>
+    <Container component="main" maxWidth="xl" className="py-8">
+      <Typography variant="h4" component="h1" gutterBottom>
+        Users
+      </Typography>
 
-        <div className="my-10 max-w-[1000px]">
-          <small>Add User</small>
-          <form onSubmit={handleAddUser} noValidate className="flex flex-wrap items-end gap-y-2">
-            <TextField
-              className="w-full max-w-[250px] mr-2"
-              label="Name"
-              required
-              value={draft.name}
-              onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-            />
+      <Paper className="p-4 mb-8">
+        <Typography variant="h6" component="h2" gutterBottom>
+          Add User
+        </Typography>
+        <form
+          onSubmit={handleAddUser}
+          noValidate
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1fr_1fr_auto] items-center gap-4"
+        >
+          <TextField
+            label="Name"
+            required
+            value={draft.name}
+            onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+          />
+          <TextField
+            label="Email"
+            type="email"
+            required
+            error={emailInvalid}
+            value={draft.email}
+            onChange={(event) => setDraft({ ...draft, email: event.target.value })}
+          />
+          <TextField
+            select
+            label="Gender"
+            required
+            value={draft.gender}
+            onChange={(event) => setDraft({ ...draft, gender: event.target.value as UserDraft['gender'] })}
+          >
+            <MenuItem value="">&nbsp;</MenuItem>
+            <MenuItem value="male">Male</MenuItem>
+            <MenuItem value="female">Female</MenuItem>
+          </TextField>
+          <TextField
+            select
+            label="Status"
+            required
+            value={draft.status}
+            onChange={(event) => setDraft({ ...draft, status: event.target.value as UserDraft['status'] })}
+          >
+            <MenuItem value="">&nbsp;</MenuItem>
+            <MenuItem value="active">Active</MenuItem>
+            <MenuItem value="inactive">Inactive</MenuItem>
+          </TextField>
+          <Button
+            type="submit"
+            variant="contained"
+            startIcon={<AddIcon />}
+            disabled={!isDraftValid || submitting}
+            className="justify-self-start"
+          >
+            Add user
+          </Button>
+        </form>
+      </Paper>
 
-            <TextField
-              className="w-full max-w-[250px] mr-2"
-              label="Email"
-              type="email"
-              required
-              error={emailInvalid}
-              value={draft.email}
-              onChange={(event) => setDraft({ ...draft, email: event.target.value })}
-            />
-
-            <FormControl className="w-[180px] mr-2" required>
-              <InputLabel id={genderLabelId}>Gender</InputLabel>
-              <Select
-                labelId={genderLabelId}
-                value={draft.gender}
-                onChange={(event) => setDraft({ ...draft, gender: event.target.value as UserDraft['gender'] })}
-              >
-                <MenuItem value="">&nbsp;</MenuItem>
-                <MenuItem value="male">Male</MenuItem>
-                <MenuItem value="female">Female</MenuItem>
-              </Select>
-            </FormControl>
-
-            <FormControl className="w-[180px]" required>
-              <InputLabel id={statusLabelId}>Status</InputLabel>
-              <Select
-                labelId={statusLabelId}
-                value={draft.status}
-                onChange={(event) => setDraft({ ...draft, status: event.target.value as UserDraft['status'] })}
-              >
-                <MenuItem value="">&nbsp;</MenuItem>
-                <MenuItem value="active">Active</MenuItem>
-                <MenuItem value="inactive">Inactive</MenuItem>
-              </Select>
-            </FormControl>
-
-            <span className="mr-4"></span>
-            <Button
-              type="submit"
-              variant="contained"
-              aria-label="Add user"
-              disabled={!isDraftValid || submitting}
-              className="mb-3.5"
-            >
-              <AddIcon />
-            </Button>
-          </form>
-        </div>
-
-        <div className="flex flex-wrap justify-start items-start">
-          <div className="w-full lg:w-1/2 max-w-[580px] py-4 pr-8">
-            <Search label="Search for the user by name" value={searchName} onChange={handleSearchName} />
-            <Search label="Search for the user by email" value={searchEmail} onChange={handleSearchEmail} />
-          </div>
-
-          <div className="w-full lg:w-1/2 max-w-[580px] py-4">
-            <Pagination
-              itemCount={users.items.length}
-              loading={users.loading}
-              currentPage={users.currentPage}
-              pages={users.pages}
-              resultsPerPage={users.resultsPerPage}
-              total={users.total}
-              onPageChange={users.setPage}
-              onResultsPerPageChange={users.setResultsPerPage}
-            />
-          </div>
-        </div>
-
-        {users.items.length > 0 && (
-          <div className="mt-10">
-            <ul>
-              {users.items.map((user) => (
-                <li key={user.id} className="mb-6 flex justify-start items-center">
-                  <div className="flex">
-                    <div className="m-auto mr-4 mb-[12px]">
-                      <Button
-                        variant="contained"
-                        color="inherit"
-                        aria-label={`Delete ${user.name}`}
-                        disabled={deleting}
-                        onClick={() => handleDeleteUser(user.id)}
-                      >
-                        <DeleteIcon />
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="whitespace-break-spaces">
-                    <Link to={`/users/${user.id}`} className="flex flex-wrap hover:underline underline-offset-2">
-                      <p className="flex">
-                        <span className="text-[#c2185b]">Name: </span>
-                        <span className="break-all">{user.name} &nbsp; &nbsp;</span>
-                      </p>
-                      <p className="flex">
-                        <span className="text-[#c2185b]">Email: </span>
-                        <span className="break-all">{user.email}</span>
-                      </p>
-                    </Link>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <Spinner show={users.loading} />
+      <div className="grid md:grid-cols-2 gap-4 mb-4">
+        <Search label="Search for the user by name" value={searchName} onChange={handleSearchName} />
+        <Search label="Search for the user by email" value={searchEmail} onChange={handleSearchEmail} />
       </div>
-    </div>
+
+      <Pagination
+        itemCount={users.items.length}
+        loading={users.loading}
+        currentPage={users.currentPage}
+        pages={users.pages}
+        resultsPerPage={users.resultsPerPage}
+        total={users.total}
+        onPageChange={users.setPage}
+        onResultsPerPageChange={users.setResultsPerPage}
+      />
+
+      {users.items.length > 0 && (
+        <Paper className="mt-4">
+          <List disablePadding>
+            {users.items.map((user, index) => (
+              <ListItem
+                key={user.id}
+                disablePadding
+                divider={index < users.items.length - 1}
+                secondaryAction={
+                  <IconButton
+                    edge="end"
+                    aria-label={`Delete ${user.name}`}
+                    disabled={deleting}
+                    onClick={() => handleDeleteUser(user.id)}
+                  >
+                    <DeleteIcon />
+                  </IconButton>
+                }
+              >
+                <ListItemButton component={Link} to={`/users/${user.id}`}>
+                  <ListItemText className="wrap-anywhere" primary={user.name} secondary={user.email} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+        </Paper>
+      )}
+
+      <Spinner show={users.loading} />
+    </Container>
   )
 }

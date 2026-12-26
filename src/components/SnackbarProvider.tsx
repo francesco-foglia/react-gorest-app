@@ -1,4 +1,5 @@
-import Button from '@mui/material/Button'
+import CloseIcon from '@mui/icons-material/Close'
+import IconButton from '@mui/material/IconButton'
 import Snackbar from '@mui/material/Snackbar'
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import { SnackbarContext } from '../hooks/useSnackbar'
@@ -8,7 +9,7 @@ interface SnackbarState {
   message: string
 }
 
-// Like Angular Material's default, the snackbar stays open until dismissed or replaced.
+// No autoHideDuration: the snackbar stays open until dismissed or replaced.
 export function SnackbarProvider({ children }: { children: ReactNode }) {
   const [snackbar, setSnackbar] = useState<SnackbarState | null>(null)
 
@@ -26,11 +27,10 @@ export function SnackbarProvider({ children }: { children: ReactNode }) {
         open={snackbar !== null}
         message={snackbar?.message}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        slotProps={{ content: { sx: { backgroundColor: '#424242', color: 'white' } } }}
         action={
-          <Button size="small" onClick={() => setSnackbar(null)} aria-label="Close" sx={{ fontSize: 12 }}>
-            ❌
-          </Button>
+          <IconButton size="small" color="inherit" aria-label="Close" onClick={() => setSnackbar(null)}>
+            <CloseIcon fontSize="small" />
+          </IconButton>
         }
       />
     </SnackbarContext.Provider>

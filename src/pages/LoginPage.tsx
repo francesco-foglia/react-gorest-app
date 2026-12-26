@@ -1,9 +1,14 @@
 import Visibility from '@mui/icons-material/Visibility'
 import VisibilityOff from '@mui/icons-material/VisibilityOff'
+import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
+import Link from '@mui/material/Link'
+import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { ApiError, api } from '../api/client'
@@ -48,29 +53,33 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="w-full h-screen py-12 px-[5%] flex flex-col relative">
-      <div className="w-full m-auto mb-0 flex flex-col justify-center items-center">
-        <h1 className="mb-[50px]">React Gorest App</h1>
-        <h2 className="mb-[50px]">Login</h2>
-        <p className="mb-[50px]">
-          Click{' '}
-          <a
-            href="https://gorest.co.in/consumer/login"
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="text-[#c2185b] hover:underline"
-          >
-            here
-          </a>{' '}
-          to get your access token
-        </p>
-        {errorMessage && token.trim() !== '' && <p className="mb-[50px] text-[#f44336]">{errorMessage}</p>}
-      </div>
+    <main className="min-h-screen p-4 flex items-center justify-center">
+      <Paper className="w-full max-w-md p-8">
+        <Stack component="form" spacing={3} onSubmit={handleSubmit} noValidate>
+          <div className="text-center">
+            <Typography variant="h4" component="h1" gutterBottom>
+              React Gorest App
+            </Typography>
+            <Typography variant="h6" component="h2">
+              Login
+            </Typography>
+          </div>
 
-      <div className="w-full m-auto mt-0 text-center">
-        <form onSubmit={handleSubmit} noValidate>
+          <Typography variant="body2" sx={{ textAlign: 'center' }}>
+            Click{' '}
+            <Link
+              href="https://gorest.co.in/consumer/login"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+            >
+              here
+            </Link>{' '}
+            to get your access token
+          </Typography>
+
+          {errorMessage && token.trim() !== '' && <Alert severity="error">{errorMessage}</Alert>}
+
           <TextField
-            className="w-full max-w-[550px]"
             label="Token"
             required
             type={hide ? 'password' : 'text'}
@@ -81,7 +90,7 @@ export default function LoginPage() {
               input: {
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton aria-label="Hide token" aria-pressed={hide} onClick={() => setHide(!hide)}>
+                    <IconButton aria-label="Hide token" aria-pressed={hide} edge="end" onClick={() => setHide(!hide)}>
                       {hide ? <VisibilityOff /> : <Visibility />}
                     </IconButton>
                   </InputAdornment>
@@ -89,13 +98,13 @@ export default function LoginPage() {
               },
             }}
           />
-          <Button type="submit" variant="contained" disabled={!token} className="block mx-auto mt-[50px]">
+          <Button type="submit" variant="contained" size="large" disabled={!token}>
             Login
           </Button>
-        </form>
-      </div>
+        </Stack>
+      </Paper>
 
       <Spinner show={loading} />
-    </div>
+    </main>
   )
 }

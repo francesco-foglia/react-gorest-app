@@ -1,13 +1,11 @@
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import FirstPageIcon from '@mui/icons-material/FirstPage'
 import LastPageIcon from '@mui/icons-material/LastPage'
-import Button from '@mui/material/Button'
-import FormControl from '@mui/material/FormControl'
-import InputLabel from '@mui/material/InputLabel'
+import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
-import { useId } from 'react'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 
 const RESULTS_PER_PAGE_OPTIONS = [20, 40, 60, 80, 100]
 
@@ -38,81 +36,61 @@ export function Pagination({
   onPageChange,
   onResultsPerPageChange,
 }: PaginationProps) {
-  const labelId = useId()
-
   if (itemCount === 0) {
-    return loading ? null : (
-      <div className="mt-5">
-        <p>No results found</p>
-      </div>
-    )
+    return loading ? null : <Typography>No results found</Typography>
   }
 
   const isFirst = currentPage === 1
   const isLast = currentPage === pages
 
   return (
-    <>
-      <div className="flex flex-col sm:flex-row justify-start items-start">
-        <div className="mr-8 mb-4">
-          <FormControl className="w-[180px]">
-            <InputLabel id={labelId}>Items per page:</InputLabel>
-            <Select
-              labelId={labelId}
-              value={resultsPerPage}
-              onChange={(event) => onResultsPerPageChange(Number(event.target.value))}
-            >
-              {RESULTS_PER_PAGE_OPTIONS.map((value) => (
-                <MenuItem key={value} value={value}>
-                  {value}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </div>
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <TextField
+        select
+        size="small"
+        className="w-36"
+        label="Items per page"
+        value={resultsPerPage}
+        onChange={(event) => onResultsPerPageChange(Number(event.target.value))}
+      >
+        {RESULTS_PER_PAGE_OPTIONS.map((value) => (
+          <MenuItem key={value} value={value}>
+            {value}
+          </MenuItem>
+        ))}
+      </TextField>
 
-        <div className="mr-4 mb-4">
-          <p>
-            <span className="text-[#c2185b]">Page:</span> {currentPage} of {pages}
-          </p>
-          <div className="mb-2"></div>
-          <p>
-            <span className="text-[#c2185b]">Results:</span> {paginationResults(currentPage, pages, resultsPerPage, total)}
-          </p>
-        </div>
+      <div>
+        <Typography variant="body2">
+          Page: {currentPage} of {pages}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Results: {paginationResults(currentPage, pages, resultsPerPage, total)}
+        </Typography>
       </div>
 
-      <div className="flex flex-wrap justify-start items-start">
-        <div className="w-[180px] mr-8 mb-4">
-          <Button variant="contained" aria-label="First page" disabled={isFirst} onClick={() => onPageChange(1)}>
-            <FirstPageIcon />
-          </Button>
-          <span className="mr-4"></span>
-          <Button variant="contained" aria-label="Last page" disabled={isLast} onClick={() => onPageChange(pages)}>
-            <LastPageIcon />
-          </Button>
-        </div>
-
-        <div className="mr-4 mb-4">
-          <Button
-            variant="contained"
-            aria-label="Previous page"
-            disabled={isFirst}
-            onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-          >
-            <ArrowBackIcon />
-          </Button>
-          <span className="mr-4"></span>
-          <Button
-            variant="contained"
-            aria-label="Next page"
-            disabled={isLast}
-            onClick={() => onPageChange(Math.min(pages, currentPage + 1))}
-          >
-            <ArrowForwardIcon />
-          </Button>
-        </div>
+      <div className="flex">
+        <IconButton aria-label="First page" disabled={isFirst} onClick={() => onPageChange(1)}>
+          <FirstPageIcon />
+        </IconButton>
+        <IconButton
+          aria-label="Previous page"
+          disabled={isFirst}
+          onClick={() => onPageChange(Math.max(1, currentPage - 1))}
+        >
+          <ChevronLeftIcon />
+        </IconButton>
+        <IconButton
+          aria-label="Next page"
+          disabled={isLast}
+          onClick={() => onPageChange(Math.min(pages, currentPage + 1))}
+        >
+          <ChevronRightIcon />
+        </IconButton>
+        <IconButton aria-label="Last page" disabled={isLast} onClick={() => onPageChange(pages)}>
+          <LastPageIcon />
+        </IconButton>
       </div>
-    </>
+    </div>
   )
 }

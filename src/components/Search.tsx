@@ -1,3 +1,4 @@
+import ClearIcon from '@mui/icons-material/Clear'
 import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import TextField from '@mui/material/TextField'
@@ -10,24 +11,22 @@ interface SearchProps {
 
 export function Search({ label, value, onChange }: SearchProps) {
   return (
-    <div>
-      <TextField
-        className="w-full max-w-[500px]"
-        label={label}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        slotProps={{
-          input: {
-            endAdornment: value ? (
-              <InputAdornment position="end">
-                <IconButton aria-label="Clear" size="small" onClick={() => onChange('')}>
-                  <small>&#x2715;</small>
-                </IconButton>
-              </InputAdornment>
-            ) : null,
-          },
-        }}
-      />
-    </div>
+    <TextField
+      fullWidth
+      label={label}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      slotProps={{
+        input: {
+          endAdornment: value ? (
+            <InputAdornment position="end">
+              <IconButton aria-label="Clear" size="small" onClick={() => onChange('')}>
+                <ClearIcon fontSize="small" />
+              </IconButton>
+            </InputAdornment>
+          ) : null,
+        },
+      }}
+    />
   )
 }

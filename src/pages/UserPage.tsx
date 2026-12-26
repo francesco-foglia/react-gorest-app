@@ -1,11 +1,13 @@
-import CommentIcon from '@mui/icons-material/Comment'
-import Button from '@mui/material/Button'
-import Divider from '@mui/material/Divider'
-import { useState } from 'react'
+import Container from '@mui/material/Container'
+import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
+import { Fragment, useState } from 'react'
 import { useParams } from 'react-router'
 import { api } from '../api/client'
 import type { NewPost, Post, User } from '../api/types'
 import { CommentsPanel } from '../components/CommentsPanel'
+import { PostCard } from '../components/PostCard'
 import { PostForm } from '../components/PostForm'
 import { Spinner } from '../components/Spinner'
 import { useApiGet } from '../hooks/useApiGet'
@@ -47,75 +49,70 @@ export default function UserPage() {
   }
 
   return (
-    <div className="2xl:container mx-auto">
-      <div className="w-full min-h-[calc(100vh-60px)] mt-[60px] pt-12 pb-6 px-[5%] relative">
-        <h1>User</h1>
+    <Container component="main" maxWidth="xl" className="py-8">
+      <Typography variant="h4" component="h1" gutterBottom>
+        User
+      </Typography>
 
-        {user && (
-          <div className="mt-10 mb-9">
-            <div className="flex flex-wrap justify-center items-start">
-              <div className="w-full lg:w-1/2 my-3">
+      {user && (
+        <>
+          <div className="grid lg:grid-cols-2 items-start gap-4 mb-8">
+            <Paper className="p-4">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
                 {USER_FIELDS.map(([field, label]) => (
-                  <p key={field} className="flex justify-start items-start">
-                    <span className="text-[#c2185b] break-all mr-1">{label}: &nbsp;</span>
-                    <span className="break-all">{user[field]}</span>
-                  </p>
+                  <Fragment key={field}>
+                    <Typography component="dt" sx={{ color: 'text.secondary' }}>
+                      {label}
+                    </Typography>
+                    <Typography component="dd" className="wrap-anywhere">
+                      {user[field]}
+                    </Typography>
+                  </Fragment>
                 ))}
-              </div>
+              </dl>
+            </Paper>
 
-              <div className="w-full lg:w-1/2 my-3">
-                <small>Add Post</small>
-                <PostForm onSubmit={handleAddPost} />
-              </div>
-            </div>
+            <Paper className="p-4">
+              <Typography variant="h6" component="h2" className="mb-4">
+                Add Post
+              </Typography>
+              <PostForm onSubmit={handleAddPost} />
+            </Paper>
+          </div>
 
-            {noPosts && (
-              <div className="mt-10">
-                <p>There are no posts published by this user</p>
-              </div>
-            )}
+          {noPosts && <Typography>There are no posts published by this user</Typography>}
 
-            {posts.length > 0 && (
-              <div className="mt-10">
-                <h2>
-                  Posts <span>({posts.length})</span>
-                </h2>
+          {posts.length > 0 && (
+            <>
+              <Typography variant="h5" component="h2" gutterBottom>
+                Posts ({posts.length})
+              </Typography>
 
+              <Stack spacing={2}>
                 {posts.map((post) => (
-                  <div key={post.id} className="my-6">
-                    <Divider />
-
-                    <article className="my-6">
-                      <h3>{post.title}</h3>
-                      <p>{post.body}</p>
-                    </article>
-
-                    <Button
-                      variant="contained"
-                      aria-label="Show comments"
-                      disabled={comments.isOpen}
-                      onClick={() => comments.open(post.id)}
-                    >
-                      <CommentIcon />
-                    </Button>
-
+                  <PostCard
+                    key={post.id}
+                    post={post}
+                    titleComponent="h3"
+                    commentsDisabled={comments.isOpen}
+                    onShowComments={() => comments.open(post.id)}
+                  >
                     {comments.isOpenFor(post.id) && (
                       <CommentsPanel
-                        className="mt-10"
                         comments={comments.comments}
                         onClose={comments.close}
                         onAddComment={(comment) => comments.addComment(post.id, comment)}
                       />
                     )}
-                  </div>
+                  </PostCard>
                 ))}
-              </div>
-            )}
-          </div>
-        )}
+              </Stack>
+            </>
+          )}
+        </>
+      )}
 
-        <Spinner show={userRequest.loading || postsRequest.loading || comments.loading} />
-      </div>
-    </div>
+      <Spinner show={userRequest.loading || postsRequest.loading || comments.loading} />
+    </Container>
   )
 }

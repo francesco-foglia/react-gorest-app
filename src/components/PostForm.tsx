@@ -1,5 +1,6 @@
 import AddIcon from '@mui/icons-material/Add'
 import Button from '@mui/material/Button'
+import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import { useState, type FormEvent } from 'react'
 import type { NewPost } from '../api/types'
@@ -26,29 +27,30 @@ export function PostForm({ onSubmit }: PostFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
       <TextField
-        className="w-full max-w-[500px]"
         label="Title"
         required
         value={post.title}
         onChange={(event) => setPost({ ...post, title: event.target.value })}
       />
-
-      <div>
-        <TextField
-          className="w-full max-w-[500px]"
-          label="Text"
-          required
-          multiline
-          value={post.body}
-          onChange={(event) => setPost({ ...post, body: event.target.value })}
-        />
-      </div>
-
-      <Button type="submit" variant="contained" aria-label="Add post" disabled={!isValid || submitting}>
-        <AddIcon />
+      <TextField
+        label="Text"
+        required
+        multiline
+        minRows={3}
+        value={post.body}
+        onChange={(event) => setPost({ ...post, body: event.target.value })}
+      />
+      <Button
+        type="submit"
+        variant="contained"
+        startIcon={<AddIcon />}
+        disabled={!isValid || submitting}
+        className="self-start"
+      >
+        Add post
       </Button>
-    </form>
+    </Stack>
   )
 }

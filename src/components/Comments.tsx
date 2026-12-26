@@ -1,29 +1,35 @@
 import PersonIcon from '@mui/icons-material/Person'
+import Avatar from '@mui/material/Avatar'
+import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
+import ListItemAvatar from '@mui/material/ListItemAvatar'
+import ListItemText from '@mui/material/ListItemText'
+import Typography from '@mui/material/Typography'
 import type { Comment } from '../api/types'
 
 export function Comments({ comments }: { comments: Comment[] }) {
   return (
     <>
-      <h4 className="px-6">Comments ({comments.length})</h4>
+      <Typography variant="subtitle1" component="h4">
+        Comments ({comments.length})
+      </Typography>
       {comments.length > 0 && (
-        <div className="px-6">
+        <List>
           {comments.map((comment) => (
-            <div key={comment.id} className="mt-7 flex justify-start items-start">
-              <div>
-                <PersonIcon />
-                &nbsp;
-              </div>
-              <div>
-                <div className="mb-1">
-                  <small className="bg-[#202124] break-all p-1 rounded">
-                    {comment.name} - {comment.email}
-                  </small>
-                </div>
-                <p>{comment.body}</p>
-              </div>
-            </div>
+            <ListItem key={comment.id} alignItems="flex-start" disableGutters>
+              <ListItemAvatar>
+                <Avatar>
+                  <PersonIcon />
+                </Avatar>
+              </ListItemAvatar>
+              <ListItemText
+                className="wrap-anywhere"
+                primary={`${comment.name} - ${comment.email}`}
+                secondary={comment.body}
+              />
+            </ListItem>
           ))}
-        </div>
+        </List>
       )}
     </>
   )

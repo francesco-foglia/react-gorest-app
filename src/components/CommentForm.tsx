@@ -1,5 +1,6 @@
 import AddIcon from '@mui/icons-material/Add'
 import Button from '@mui/material/Button'
+import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import { useState, type FormEvent } from 'react'
 import type { NewComment } from '../api/types'
@@ -28,39 +29,42 @@ export function CommentForm({ onSubmit }: CommentFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <TextField
-        className="w-full max-w-[250px] mr-2"
-        label="Name"
-        required
-        value={comment.name}
-        onChange={(event) => setComment({ ...comment, name: event.target.value })}
-      />
-
-      <TextField
-        className="w-full max-w-[250px]"
-        label="Email"
-        type="email"
-        required
-        error={emailInvalid}
-        value={comment.email}
-        onChange={(event) => setComment({ ...comment, email: event.target.value })}
-      />
-
-      <div>
+    <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         <TextField
-          className="w-full max-w-[500px]"
-          label="Comment"
+          fullWidth
+          label="Name"
           required
-          multiline
-          value={comment.body}
-          onChange={(event) => setComment({ ...comment, body: event.target.value })}
+          value={comment.name}
+          onChange={(event) => setComment({ ...comment, name: event.target.value })}
         />
-      </div>
-
-      <Button type="submit" variant="contained" aria-label="Add comment" disabled={!isValid || submitting}>
-        <AddIcon />
+        <TextField
+          fullWidth
+          label="Email"
+          type="email"
+          required
+          error={emailInvalid}
+          value={comment.email}
+          onChange={(event) => setComment({ ...comment, email: event.target.value })}
+        />
+      </Stack>
+      <TextField
+        label="Comment"
+        required
+        multiline
+        minRows={3}
+        value={comment.body}
+        onChange={(event) => setComment({ ...comment, body: event.target.value })}
+      />
+      <Button
+        type="submit"
+        variant="contained"
+        startIcon={<AddIcon />}
+        disabled={!isValid || submitting}
+        className="self-start"
+      >
+        Add comment
       </Button>
-    </form>
+    </Stack>
   )
 }
